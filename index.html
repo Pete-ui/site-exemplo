@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site Interativo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: rgba(0,123,255,0.9); color: white; padding: 1rem 2rem; }
+        .menu-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: white; }
+        .content { max-width: 800px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+        .content.show { opacity: 1; transform: translateY(0); }
+        .hidden { display: none; }
+        #contact-btn { background: #007bff; color: white; padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; transition: background 0.3s; }
+        #contact-btn:hover { background: #0056b3; transform: scale(1.05); }
+        @media (max-width: 600px) { .content { margin: 1rem; padding: 1rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <button id="menu-toggle" class="menu-btn">☰</button>
+            <h1>Meu Site</h1>
+        </nav>
+    </header>
+    <main>
+        <section class="content" id="home">
+            <h2>Bem-vindo!</h2>
+            <p>Site completo em um arquivo só, com CSS e JS integrados. Clique no menu para navegar.</p>
+        </section>
+        <section class="content hidden" id="sobre">
+            <h2>Sobre</h2>
+            <p>Olá de São Paulo! Personalize este conteúdo como quiser.</p>
+        </section>
+        <section class="content hidden" id="contato">
+            <h2>Contato</h2>
+            <button id="contact-btn">Enviar Mensagem</button>
+        </section>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sections = document.querySelectorAll('.content');
+            let currentSection = 'home';
+
+            menuToggle.addEventListener('click', () => {
+                const navLinks = ['home', 'sobre', 'contato'];
+                let nextIndex = (navLinks.indexOf(currentSection) + 1) % navLinks.length;
+                currentSection = navLinks[nextIndex];
+                showSection(currentSection);
+            });
+
+            function showSection(id) {
+                sections.forEach(sec => sec.classList.add('hidden'));
+                const target = document.getElementById(id);
+                target.classList.remove('hidden');
+                setTimeout(() => target.classList.add('show'), 10);
+            }
+
+            document.getElementById('contact-btn').addEventListener('click', () => {
+                alert('Mensagem enviada! Obrigado pelo contato.');
+            });
+        });
+    </script>
+</body>
+</html>
